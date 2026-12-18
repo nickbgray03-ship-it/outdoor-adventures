@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adventure Planner | Nick Gray</title>
+  <link rel="stylesheet" href="assets/scratch.css">
+  <style>
+    .planner {max-width:760px;margin:34px auto;padding:28px;background:#fff;border-radius:18px;box-shadow:0 12px 34px #142a2418}
+    .planner label{display:block;font-weight:700;margin:16px 0 6px}.planner select,.planner input{width:100%;padding:12px;border:1px solid #b9c9c1;border-radius:8px;font:inherit}
+    .planner button{margin-top:20px;background:#1f5b48;color:#fff;border:0;border-radius:9px;padding:13px 20px;font-weight:700;cursor:pointer}
+    #result{margin-top:20px;padding:18px;background:#eaf3ee;border-left:5px solid #1f5b48;border-radius:8px;display:none}
+  </style>
+</head>
+<body>
+<header class="scratch-header compact"><p class="eyebrow">INTERACTIVE WEB APP</p><h1>Your next adventure starts here.</h1><p>Choose your preferences and get a simple outdoor outing idea.</p><nav><a href="index.html">Home</a><a href="resume.html">Résumé</a><a href="scratch.html">Outdoor Adventures</a></nav></header>
+<main class="planner">
+  <h2>Build an adventure</h2>
+  <p>Pick a few options and the planner will suggest an outing and a starter packing list.</p>
+  <label for="activity">What sounds fun?</label>
+  <select id="activity"><option value="hike">Hiking</option><option value="water">A lake or water day</option><option value="camp">Camping</option><option value="bike">Biking</option><option value="scenic">Scenic drive and picnic</option></select>
+  <label for="time">How much time do you have?</label>
+  <select id="time"><option value="2">A couple of hours</option><option value="4">Half a day</option><option value="8">Most of the day</option><option value="24">An overnight trip</option></select>
+  <label for="group">Who is going?</label>
+  <select id="group"><option value="solo">Just me</option><option value="friends">Friends</option><option value="family">Family</option><option value="partner">One other person</option></select>
+  <label for="season">Preferred setting</label>
+  <select id="season"><option value="mountain">Mountains</option><option value="water">Near water</option><option value="forest">Forest</option><option value="desert">Desert or red rock</option></select>
+  <button type="button" onclick="makePlan()">Create my adventure</button>
+  <div id="result" aria-live="polite"></div>
+  <p class="small-note">Safety reminder: Check current weather, closures, access rules, and local conditions. Choose activities appropriate for your ability and go with a responsible plan.</p>
+</main>
+<script>
+function makePlan(){
+  const activity=document.getElementById('activity').value;
+  const time=Number(document.getElementById('time').value);
+  const group=document.getElementById('group').value;
+  const setting=document.getElementById('season').value;
+  const names={hike:'a scenic hike',water:'a relaxing day near the water',camp:'a planned camping trip',bike:'a bike ride on an appropriate route',scenic:'a scenic drive with a picnic'};
+  const places={mountain:'a mountain area',water:'a lake or riverside area',forest:'a forest or shaded trail',desert:'a desert or red-rock area'};
+  const durations=time===2?'Keep it short and choose a nearby destination.':time===4?'Plan one main activity and allow time for breaks.':time===8?'Set aside time for travel, your activity, meals, and rest.':'Plan an overnight itinerary, check campsite rules, and confirm reservations.';
+  const people={solo:'Tell someone your route and expected return time.',friends:'Agree on the route and keep the group together.',family:'Choose a route and pace that work for everyone.',partner:'Choose the route together and share the preparation.'};
+  const gear=activity==='water'?'water, sun protection, a towel, snacks, and a change of clothes':activity==='camp'?'tent, sleeping gear, food, water, layers, and a light':activity==='bike'?'helmet, water, repair basics, snacks, and weather-appropriate layers':activity==='hike'?'comfortable footwear, water, snacks, layers, and a trail map':'water, picnic food, layers, sun protection, and a bag for trash';
+  const result=document.getElementById('result');
+  result.innerHTML='<h3>Your adventure idea: '+names[activity]+'</h3><p>Try planning '+names[activity]+' in '+places[setting]+'.</p><p>'+durations+'</p><p><strong>Group tip:</strong> '+people[group]+'</p><p><strong>Starter packing list:</strong> '+gear+'.</p><p><strong>Next step:</strong> Check local conditions and choose a specific destination before leaving.</p>';
+  result.style.display='block';
+}
+</script>
+</body></html>
